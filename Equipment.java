@@ -6,7 +6,6 @@ public abstract class Equipment implements Rentable {
     private double dailyRate;
     private String status;
 
-    // Constructor
     public Equipment(String equipmentId, String name, double dailyRate) {
         this.equipmentId = equipmentId;
         this.name = name;
@@ -14,7 +13,6 @@ public abstract class Equipment implements Rentable {
         this.status = "Available";
     }
 
-    // Getters
     public String getEquipmentId() {
         return equipmentId;
     }
@@ -31,13 +29,11 @@ public abstract class Equipment implements Rentable {
         return status;
     }
 
-    // Check availability
     @Override
     public boolean isAvailable() {
         return status.equals("Available");
     }
 
-    // Rent equipment
     @Override
     public void rent(int days) {
         if (days < 1) {
@@ -50,13 +46,11 @@ public abstract class Equipment implements Rentable {
         }
     }
 
-    // Return equipment
     @Override
     public void returnItem() {
         status = "Available";
         System.out.println("Equipment successfully returned!");
     }
 
-    // Abstract method
     public abstract double calculateFee(int days);
 }
