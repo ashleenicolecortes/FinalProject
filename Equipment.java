@@ -48,8 +48,4 @@ public abstract class Equipment implements Rentable {
     }
 
     public abstract double calculateFee(int days);
- ashleenicolecortes-patch-1
 }
-
-}
- main
