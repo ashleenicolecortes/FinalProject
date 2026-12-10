@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class RentalApp {
@@ -48,24 +49,31 @@ public class RentalApp {
 
     private static void viewEquipment(Equipment[] inventory) {
         System.out.println();
+
         System.out.printf("%-5s %-8s %-32s %-12s %-10s%n",
-        "#", "ID", "Equipment", "Daily Rate", "Status");
-        System.out.println("------------------------------------------------------------");
+                "#", "ID", "Equipment", "Daily Rate", "Status");
+
+        System.out.println("--------------------------------------------------------------------------");
+
         for (int i = 0; i < inventory.length; i++) {
             Equipment item = inventory[i];
+
             String status = item.isAvailable() ? "Available" : "Rented";
+
             System.out.printf("%-5d %-8s %-32s %12.2f %-10s%n",
-        i + 1,
-        item.getEquipmentId(),
-        item.getName(),
-        item.getDailyRate(),
-        status);
+                    i + 1,
+                    item.getEquipmentId(),
+                    item.getName(),
+                    item.getDailyRate(),
+                    status);
         }
+
         System.out.println();
     }
 
     private static void processRental(Equipment[] inventory, Scanner scanner) {
         viewEquipment(inventory);
+
         int itemNumber = readInt(scanner, "Enter item number to rent: ");
 
         if (itemNumber < 1 || itemNumber > inventory.length) {
@@ -76,11 +84,13 @@ public class RentalApp {
         Equipment selected = inventory[itemNumber - 1];
 
         if (!selected.isAvailable()) {
-            System.out.println("Error: '" + selected.getName() + "' is already Rented. No changes made.\n");
+            System.out.println("Error: '" + selected.getName()
+                    + "' is already Rented. No changes made.\n");
             return;
         }
 
         int days = readInt(scanner, "Enter number of rental days: ");
+
         if (days < 1) {
             System.out.println("Error: Number of days must be at least 1. No changes made.\n");
             return;
@@ -97,22 +107,29 @@ public class RentalApp {
     }
 
     private static void printRentalSummary(Equipment item, int days,
-                                           double baseRental, double extraCharge, double totalFee) {
+            double baseRental, double extraCharge, double totalFee) {
+
         System.out.println("\n--- RENTAL SUMMARY ---");
+
         System.out.printf("Item         : %s%n", item.getName());
+        System.out.printf("Equipment ID : %s%n", item.getEquipmentId());
         System.out.printf("Days         : %d%n", days);
         System.out.printf("Daily Rate   : %.2f%n", item.getDailyRate());
         System.out.printf("Base Rental  : %.2f%n", baseRental);
         System.out.printf("Extra Charge : %.2f%n", extraCharge);
         System.out.printf("Total Fee    : %.2f%n", totalFee);
-        System.out.printf("New Status   : %s%n", item.isAvailable() ? "Available" : "Rented");
+        System.out.printf("New Status   : %s%n",
+                item.isAvailable() ? "Available" : "Rented");
+
         System.out.println("----------------------\n");
     }
 
     private static int readInt(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
+
             String input = scanner.nextLine().trim();
+
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
