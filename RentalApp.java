@@ -48,17 +48,18 @@ public class RentalApp {
 
     private static void viewEquipment(Equipment[] inventory) {
         System.out.println();
-        System.out.printf("%-4s %-32s %-12s %-10s%n",
-                "#", "Equipment", "Daily Rate", "Status");
+        System.out.printf("%-5s %-8s %-32s %-12s %-10s%n",
+        "#", "ID", "Equipment", "Daily Rate", "Status");
         System.out.println("------------------------------------------------------------");
         for (int i = 0; i < inventory.length; i++) {
             Equipment item = inventory[i];
             String status = item.isAvailable() ? "Available" : "Rented";
-            System.out.printf("%-4d %-32s %12.2f %-10s%n",
-                    i + 1,
-                    item.getName(),
-                    item.getDailyRate(),
-                    status);
+            System.out.printf("%-5d %-8s %-32s %12.2f %-10s%n",
+        i + 1,
+        item.getEquipmentId(),
+        item.getName(),
+        item.getDailyRate(),
+        status);
         }
         System.out.println();
     }
